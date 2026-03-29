@@ -97,12 +97,8 @@ impl Library {
             return;
         }
 
-        for (book, (borrowed, total)) in &self.books {
-            println!("{book}");
-            println!("Borrowed copies: {borrowed}");
-            println!("Total copies: {total}");
-            println!("Available copies: {}", total - borrowed);
-            println!("--------------------");
+        for book in self.books.keys() {
+            self.print_book_info(&book.title, &book.author);
         }
     }
 }
